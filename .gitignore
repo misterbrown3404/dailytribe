@@ -1,0 +1,19 @@
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+*.log
+
+# PHP / Backend
+backend/vendor/
+backend/.env
+backend/storage/*.key
+backend/storage/logs/*
+
+# Go
+go/verify-service
+
+# System / OS
+.DS_Store
+.idea/
+.vscode/
