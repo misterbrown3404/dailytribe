@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "design-consultation": {
+      "commit": "3957300e2f27c608dc3f51d233b5295a365067b7",
+      "computedHash": "7260d1b1492498ff2502d4153580db73452dcfa25b25bef71ecd7860daf4f146",
+      "skillPath": "design-consultation/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "threejs-animation": {
+      "commit": "4b5c6d96a37d0e271737e51ba7e1ec4627eb5957",
+      "computedHash": "5087875aaba232e030801eb0e218bf258b7237ab121cb6bd74fe473efce05500",
+      "skillPath": ".agents/skills/threejs-animation/SKILL.md",
+      "source": "OpenMontageInc/OpenMontage",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

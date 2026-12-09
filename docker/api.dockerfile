@@ -1,23 +1,18 @@
-FROM php:8.3-fpm
+FROM golang:1.27-alpine AS builder
 
-RUN apt-get update && apt-get install -y \
-    git \
-    curl \
-    libpng-dev \
-    libonig-dev \
-    libxml2-dev \
-    zip \
-    unzip \
-    libpq-dev
+WORKDIR /app
+COPY backend/go.mod backend/go.sum ./
+RUN go mod download
 
-RUN docker-php-ext-install pdo pdo_pgsql mbstring exif pcntl bcmath gd
-
-COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-WORKDIR /var/www/html
 COPY backend/ .
+RUN CGO_ENABLED=0 GOOS=linux go build -o dailytribe .
 
-RUN composer install --no-dev --optimize-autoloader
+FROM alpine:latest
+RUN apk --no-cache add ca-certificates
+
+WORKDIR /app
+COPY --from=builder /app/dailytribe .
+COPY --from=builder /app/.env.example ./.env.example
 
 EXPOSE 8000
-CMD php artisan serve --host=0.0.0.0 --port=8000
+CMD ["./dailytribe"]

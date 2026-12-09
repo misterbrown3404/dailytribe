@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:18-alpine
@@ -27,25 +25,16 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DB_CONNECTION=pgsql
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_DATABASE=dailytribe
-      - DB_USERNAME=postgres
-      - DB_PASSWORD=secretpassword
-      - REDIS_HOST=redis
-      - QUEUE_CONNECTION=redis
+      APP_NAME: DailyTribe
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      DATABASE_URL: postgres://postgres:secretpassword@postgres:5432/dailytribe?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      QUEUE_CONNECTION: redis
     depends_on:
       - postgres
       - redis
-
-  go-verify:
-    build:
-      context: .
-      dockerfile: docker/go.dockerfile
-    container_name: dailytribe_go_verify
-    ports:
-      - "50051:50051"
 
 volumes:
   pgdata:

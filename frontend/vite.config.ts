@@ -1,16 +1,11 @@
 import { defineConfig } from 'vite'
-import laravel from 'laravel-vite-plugin'
 import vue from '@vitejs/plugin-vue'
-import VitePWA from 'vite-plugin-pwa'
+import { VitePWA } from 'vite-plugin-pwa'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [
     vue(),
-    laravel({
-      input: ['resources/css/app.css', 'resources/js/app.js'],
-      refresh: true,
-    }),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -18,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'DailyTribe – Social Accountability',
         short_name: 'DailyTribe',
-        theme_color: '#0F62FE',
+        theme_color: '#CFF240',
         background_color: '#F8FAFC',
         display: 'standalone',
         orientation: 'portrait',
