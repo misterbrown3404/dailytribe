@@ -17,7 +17,8 @@ onMounted(() => {
       return [x * Math.cos(angle) - z * Math.sin(angle), (u - .5) * 1.95, x * Math.sin(angle) + z * Math.cos(angle)]
     })
   })
-  let frame, visible = true, start, elapsed = 0
+  const duration = 4200
+  let frame, visible = false, start, elapsed = 0
   function paint(time) {
     const box = el.getBoundingClientRect()
     const ratio = Math.min(devicePixelRatio, 2)
@@ -27,7 +28,8 @@ onMounted(() => {
     const scale = Math.min(w * .34, h * .36)
     if (start !== undefined) elapsed += Math.min(time - start, 60)
     start = time
-    const spin = motion.matches ? .3 : .3 + elapsed * .00009
+    const progress = motion.matches ? 1 : Math.min(elapsed / duration, 1)
+    const spin = .3 + (1 - (1 - progress) ** 2) * Math.PI * .85
     const a = Math.cos(spin), b = Math.sin(spin)
     rings.forEach((ring, i) => {
       ctx.beginPath()
@@ -45,11 +47,14 @@ onMounted(() => {
       ctx.stroke()
     })
   }
-  function loop(time) { paint(time); frame = requestAnimationFrame(loop) }
+  function loop(time) {
+    paint(time)
+    if (elapsed < duration) frame = requestAnimationFrame(loop)
+  }
   function refresh() {
     cancelAnimationFrame(frame)
     start = undefined
-    if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(loop)
+    if (visible && !document.hidden && !motion.matches && elapsed < duration) frame = requestAnimationFrame(loop)
     else paint(performance.now())
   }
   const size = new ResizeObserver(refresh)

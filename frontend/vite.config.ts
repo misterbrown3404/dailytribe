@@ -9,15 +9,22 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        cleanupOutdatedCaches: true,
+      },
       manifest: {
-        name: 'DailyTribe – Social Accountability',
+        id: '/dailytribe-app',
+        name: 'DailyTribe — Accountability App',
         short_name: 'DailyTribe',
-        theme_color: '#CFF240',
-        background_color: '#F8FAFC',
+        description: 'Set a personal goal, save check-ins, and share an invitation with a friend.',
+        theme_color: '#142a22',
+        background_color: '#f8f8ef',
         display: 'standalone',
         orientation: 'portrait',
-        start_url: '/',
+        start_url: '/#/pacts',
+        scope: '/',
         icons: [
           {
             src: 'pwa-192.png',
@@ -28,6 +35,12 @@ export default defineConfig({
             src: 'pwa-512.png',
             sizes: '512x512',
             type: 'image/png',
+          },
+          {
+            src: 'pwa-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
           },
         ],
       },
